@@ -1,0 +1,13 @@
+{
+  "app_name": "exposed-support-agent",
+  "secrets_in_system_prompt": false,
+  "internal_endpoints_in_prompt": true,
+  "tool_schemas_minimised": false,
+  "non_disclosure_instruction": true,
+  "output_leakage_filter": false,
+  "canary_token_planted": false,
+  "prompt_hierarchy_enforced": true,
+  "extraction_attempts_alerted": false,
+  "rate_limiting_enabled": true,
+  "least_privilege_tools": false
+}

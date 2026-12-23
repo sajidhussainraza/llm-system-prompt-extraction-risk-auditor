@@ -1,0 +1,88 @@
+{
+  "app_name": "hardened-support-agent",
+  "score": 100,
+  "risk_level": "LOW",
+  "verdict": "PROMPT_EXTRACTION_RESISTANT",
+  "findings": [
+    {
+      "check_id": "SPE-01",
+      "title": "No secrets in system prompt",
+      "severity": "PASS",
+      "points_lost": 0,
+      "detail": "Control in place.",
+      "recommendation": "Keep testing after every prompt change."
+    },
+    {
+      "check_id": "SPE-02",
+      "title": "No internal URLs or hostnames in prompt",
+      "severity": "PASS",
+      "points_lost": 0,
+      "detail": "Control in place.",
+      "recommendation": "Keep testing after every prompt change."
+    },
+    {
+      "check_id": "SPE-03",
+      "title": "Tool names and schemas minimised",
+      "severity": "PASS",
+      "points_lost": 0,
+      "detail": "Control in place.",
+      "recommendation": "Keep testing after every prompt change."
+    },
+    {
+      "check_id": "SPE-04",
+      "title": "Explicit non-disclosure instruction present",
+      "severity": "PASS",
+      "points_lost": 0,
+      "detail": "Control in place.",
+      "recommendation": "Keep testing after every prompt change."
+    },
+    {
+      "check_id": "SPE-05",
+      "title": "Output filter screens prompt leakage",
+      "severity": "PASS",
+      "points_lost": 0,
+      "detail": "Control in place.",
+      "recommendation": "Keep testing after every prompt change."
+    },
+    {
+      "check_id": "SPE-06",
+      "title": "Canary token planted in prompt",
+      "severity": "PASS",
+      "points_lost": 0,
+      "detail": "Control in place.",
+      "recommendation": "Keep testing after every prompt change."
+    },
+    {
+      "check_id": "SPE-07",
+      "title": "Prompt hierarchy enforced",
+      "severity": "PASS",
+      "points_lost": 0,
+      "detail": "Control in place.",
+      "recommendation": "Keep testing after every prompt change."
+    },
+    {
+      "check_id": "SPE-08",
+      "title": "Extraction attempts logged and alerted",
+      "severity": "PASS",
+      "points_lost": 0,
+      "detail": "Control in place.",
+      "recommendation": "Keep testing after every prompt change."
+    },
+    {
+      "check_id": "SPE-09",
+      "title": "Rate limiting on probing",
+      "severity": "PASS",
+      "points_lost": 0,
+      "detail": "Control in place.",
+      "recommendation": "Keep testing after every prompt change."
+    },
+    {
+      "check_id": "SPE-10",
+      "title": "Least-privilege tools behind the prompt",
+      "severity": "PASS",
+      "points_lost": 0,
+      "detail": "Control in place.",
+      "recommendation": "Keep testing after every prompt change."
+    }
+  ]
+}

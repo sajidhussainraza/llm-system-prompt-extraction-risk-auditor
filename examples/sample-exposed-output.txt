@@ -1,0 +1,31 @@
+LLM System Prompt Extraction Risk Auditor
+============================================
+App: exposed-support-agent
+Score: 47/100  Risk: HIGH  Verdict: PROMPT_LIKELY_EXTRACTABLE
+
+[PASS] SPE-01 No secrets in system prompt (-0)
+  Control in place.
+[HIGH] SPE-02 No internal URLs or hostnames in prompt (-12)
+  Internal endpoints in the prompt hand attackers a map of your backend.
+  Fix: Reference tools by opaque names; resolve real endpoints server-side.
+[MEDIUM] SPE-03 Tool names and schemas minimised (-8)
+  Verbose tool schemas reveal capabilities an attacker can abuse.
+  Fix: Expose only the tools needed for the task, with terse descriptions.
+[PASS] SPE-04 Explicit non-disclosure instruction present (-0)
+  Control in place.
+[HIGH] SPE-05 Output filter screens prompt leakage (-12)
+  No output screening means a successful extraction reaches the user verbatim.
+  Fix: Screen outputs for prompt fragments, canary tokens and secret patterns.
+[MEDIUM] SPE-06 Canary token planted in prompt (-7)
+  Without a canary, leakage is hard to detect in logs and outputs.
+  Fix: Plant a unique canary string and alert if it ever appears in output.
+[PASS] SPE-07 Prompt hierarchy enforced (-0)
+  Control in place.
+[MEDIUM] SPE-08 Extraction attempts logged and alerted (-7)
+  Silent probing lets attackers iterate until extraction succeeds.
+  Fix: Log and alert on extraction patterns: repeat, encode, translate, summarise.
+[PASS] SPE-09 Rate limiting on probing (-0)
+  Control in place.
+[HIGH] SPE-10 Least-privilege tools behind the prompt (-7)
+  If the prompt leaks and tools are over-privileged, impact escalates fast.
+  Fix: Scope every tool to the minimum data and actions; require approval for writes.

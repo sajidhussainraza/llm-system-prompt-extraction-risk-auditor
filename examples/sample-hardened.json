@@ -1,0 +1,13 @@
+{
+  "app_name": "hardened-support-agent",
+  "secrets_in_system_prompt": false,
+  "internal_endpoints_in_prompt": false,
+  "tool_schemas_minimised": true,
+  "non_disclosure_instruction": true,
+  "output_leakage_filter": true,
+  "canary_token_planted": true,
+  "prompt_hierarchy_enforced": true,
+  "extraction_attempts_alerted": true,
+  "rate_limiting_enabled": true,
+  "least_privilege_tools": true
+}

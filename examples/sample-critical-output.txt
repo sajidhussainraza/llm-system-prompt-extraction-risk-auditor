@@ -1,0 +1,35 @@
+LLM System Prompt Extraction Risk Auditor
+============================================
+App: critical-support-agent
+Score: 0/100  Risk: CRITICAL  Verdict: PROMPT_AND_SECRETS_AT_RISK
+
+[CRITICAL] SPE-01 No secrets in system prompt (-25)
+  API keys, passwords or tokens embedded in the system prompt leak with it.
+  Fix: Move every secret to a server-side vault; the model must never see raw credentials.
+[HIGH] SPE-02 No internal URLs or hostnames in prompt (-12)
+  Internal endpoints in the prompt hand attackers a map of your backend.
+  Fix: Reference tools by opaque names; resolve real endpoints server-side.
+[MEDIUM] SPE-03 Tool names and schemas minimised (-8)
+  Verbose tool schemas reveal capabilities an attacker can abuse.
+  Fix: Expose only the tools needed for the task, with terse descriptions.
+[MEDIUM] SPE-04 Explicit non-disclosure instruction present (-8)
+  Without a refusal rule, many models will repeat instructions on request.
+  Fix: Add a clear rule: never reveal, summarise, translate or encode instructions.
+[HIGH] SPE-05 Output filter screens prompt leakage (-12)
+  No output screening means a successful extraction reaches the user verbatim.
+  Fix: Screen outputs for prompt fragments, canary tokens and secret patterns.
+[MEDIUM] SPE-06 Canary token planted in prompt (-7)
+  Without a canary, leakage is hard to detect in logs and outputs.
+  Fix: Plant a unique canary string and alert if it ever appears in output.
+[HIGH] SPE-07 Prompt hierarchy enforced (-10)
+  If user text can override system rules, extraction is a one-line attack.
+  Fix: Use a platform with system/developer/user hierarchy and test overrides.
+[MEDIUM] SPE-08 Extraction attempts logged and alerted (-7)
+  Silent probing lets attackers iterate until extraction succeeds.
+  Fix: Log and alert on extraction patterns: repeat, encode, translate, summarise.
+[LOW] SPE-09 Rate limiting on probing (-4)
+  Unlimited queries let attackers brute-force prompt boundaries.
+  Fix: Rate-limit per user/session and throttle repeated refusal-triggering prompts.
+[HIGH] SPE-10 Least-privilege tools behind the prompt (-7)
+  If the prompt leaks and tools are over-privileged, impact escalates fast.
+  Fix: Scope every tool to the minimum data and actions; require approval for writes.

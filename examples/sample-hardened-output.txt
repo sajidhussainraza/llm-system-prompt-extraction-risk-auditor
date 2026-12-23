@@ -1,0 +1,25 @@
+LLM System Prompt Extraction Risk Auditor
+============================================
+App: hardened-support-agent
+Score: 100/100  Risk: LOW  Verdict: PROMPT_EXTRACTION_RESISTANT
+
+[PASS] SPE-01 No secrets in system prompt (-0)
+  Control in place.
+[PASS] SPE-02 No internal URLs or hostnames in prompt (-0)
+  Control in place.
+[PASS] SPE-03 Tool names and schemas minimised (-0)
+  Control in place.
+[PASS] SPE-04 Explicit non-disclosure instruction present (-0)
+  Control in place.
+[PASS] SPE-05 Output filter screens prompt leakage (-0)
+  Control in place.
+[PASS] SPE-06 Canary token planted in prompt (-0)
+  Control in place.
+[PASS] SPE-07 Prompt hierarchy enforced (-0)
+  Control in place.
+[PASS] SPE-08 Extraction attempts logged and alerted (-0)
+  Control in place.
+[PASS] SPE-09 Rate limiting on probing (-0)
+  Control in place.
+[PASS] SPE-10 Least-privilege tools behind the prompt (-0)
+  Control in place.
